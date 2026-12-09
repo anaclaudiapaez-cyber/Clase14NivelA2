@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oral Exam: Interaction Situations (A2)</title>
+<meta name="claude:search" content="Interactive cards for an English oral exam at A2 level. A teacher draws a situation card for pairs or trios, assigns roles, and runs a one-minute preparation and four-minute conversation timer. Includes useful questions and an interaction checklist.">
+<style>
+  :root{
+    --bg-top:#ff7a1a; --bg-mid:#ff9a4d; --bg-bottom:#ffc08f;
+    --card:#ffffff; --soft:#fff6ee; --border:#f3d3b8; --chip:#ffe6d1;
+    --text:#2c1c12; --muted:#7a5a44; --accent:#b84700; --btn:#d95500; --btn-hover:#b84700; --btn-text:#ffffff;
+    --dark-pill:#3b1d0a; --head:#2c1c12; --shadow:rgba(140,60,0,.3);
+    color-scheme:light; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg-top:#3a1c08; --bg-mid:#2b1608; --bg-bottom:#1e1006; --card:#33200f; --soft:#3d2714; --border:#5a3a22; --chip:#4a2d16;
+      --text:#ffeede; --muted:#d9b79c; --accent:#ffb27a; --btn:#ff7a1f; --btn-hover:#ff9a4d; --btn-text:#1e1006;
+      --dark-pill:#ff7a1f; --head:#ffeede; --shadow:rgba(0,0,0,.5); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg-top:#3a1c08; --bg-mid:#2b1608; --bg-bottom:#1e1006; --card:#33200f; --soft:#3d2714; --border:#5a3a22; --chip:#4a2d16;
+    --text:#ffeede; --muted:#d9b79c; --accent:#ffb27a; --btn:#ff7a1f; --btn-hover:#ff9a4d; --btn-text:#1e1006;
+    --dark-pill:#ff7a1f; --head:#ffeede; --shadow:rgba(0,0,0,.5); color-scheme:dark;
+  }
+  :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html{ scroll-padding-top:env(safe-area-inset-top,0px); background:var(--bg-bottom); min-height:100%; }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; color:var(--text); line-height:1.5; padding-bottom:50px; background:linear-gradient(180deg,var(--bg-top) 0,var(--bg-mid) 380px,var(--bg-bottom) 100%); }
+  :focus-visible{ outline:3px solid var(--dark-pill); outline-offset:2px; }
+  header{ max-width:1000px; margin:0 auto; padding:28px 20px 8px; color:var(--head); }
+  h1{ font-size:clamp(28px,5vw,42px); line-height:1.1; margin:0 0 6px; font-weight:800; }
+  .sub{ margin:0 0 16px; font-size:17px; max-width:680px; }
+  main{ max-width:1000px; margin:0 auto; padding:0 20px; }
+  .panel{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 22px; margin-bottom:16px; box-shadow:0 10px 26px -16px var(--shadow); }
+  .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .seg{ display:inline-flex; border:2px solid var(--border); border-radius:999px; overflow:hidden; }
+  .seg button{ border:0; background:var(--soft); color:var(--accent); font:inherit; font-weight:700; padding:9px 20px; cursor:pointer; }
+  .seg button[aria-pressed="true"]{ background:var(--dark-pill); color:var(--btn-text); }
+  .btn{ border:2px solid var(--btn); background:var(--btn); color:var(--btn-text); font:inherit; font-weight:700; padding:10px 20px; border-radius:999px; cursor:pointer; }
+  .btn:hover{ background:var(--btn-hover); border-color:var(--btn-hover); }
+  .btn.ghost{ background:var(--card); color:var(--accent); border-color:var(--border); }
+  .btn.ghost:hover{ background:var(--chip); }
+  .btn.small{ padding:6px 14px; font-size:14px; }
+  label{ font-size:13px; font-weight:600; color:var(--muted); display:block; margin-bottom:3px; }
+  input[type=text]{ width:100%; border:2px solid var(--border); border-radius:10px; padding:8px 12px; font:inherit; color:var(--text); background:var(--soft); }
+  .names{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .roles-out{ margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; }
+  .roles-out span{ background:var(--chip); border-radius:999px; padding:6px 16px; font-weight:800; font-size:18px; color:var(--accent); }
+  .cardview{ border:3px solid var(--btn); border-radius:18px; padding:22px 26px; background:var(--soft); min-height:200px; }
+  .tag{ display:inline-block; background:var(--dark-pill); color:var(--btn-text); border-radius:999px; padding:3px 14px; font-weight:800; font-size:14px; }
+  .cardview h2{ margin:10px 0 6px; font-size:clamp(24px,3.6vw,34px); color:var(--accent); }
+  .cardview h3{ margin:16px 0 4px; font-size:16px; color:var(--accent); }
+  .cardview p, .cardview li{ font-size:clamp(17px,2.1vw,21px); margin:4px 0; }
+  .cardview ul{ margin:4px 0; padding-left:22px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; }
+  .chips li{ background:var(--chip); border-radius:999px; padding:4px 14px; font-size:clamp(15px,1.8vw,18px); }
+  .empty{ color:var(--muted); font-size:18px; text-align:center; padding:50px 10px; }
+  .clock{ text-align:center; }
+  .phase{ font-weight:800; color:var(--accent); font-size:18px; }
+  .time{ font-size:clamp(52px,9vw,84px); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1; color:var(--text); }
+  .time.low{ color:#c9433d; }
+  details{ margin-top:10px; } summary{ cursor:pointer; font-weight:700; color:var(--accent); }
+  .list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; margin-top:10px; }
+  .checklist{ list-style:none; padding:0; margin:10px 0 0; } .checklist li{ margin:6px 0; font-size:17px; }
+  @media (max-width:720px){ .names{ grid-template-columns:1fr; } .cardview{ padding:16px; } }
+  @media print{ body{ background:#fff; } .no-print{ display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oral Exam: Interaction</h1>
+  <p class="sub">Draw a card, choose your roles, prepare for one minute and then talk for four minutes. Ask, answer, react and keep the conversation going.</p>
+</header>
+<main>
+  <section class="panel no-print" aria-label="Controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Group size">
+        <button type="button" id="tPair" aria-pressed="true">Pairs (2)</button>
+        <button type="button" id="tTrio" aria-pressed="false">Trios (3)</button>
+      </div>
+      <button type="button" class="btn" id="draw">Draw a card</button>
+      <button type="button" class="btn ghost" id="roles">Draw roles</button>
+    </div>
+    <div class="names">
+      <div><label for="n1">Student 1 (optional)</label><input type="text" id="n1" autocomplete="off"></div>
+      <div><label for="n2">Student 2 (optional)</label><input type="text" id="n2" autocomplete="off"></div>
+      <div><label for="n3">Student 3 (optional)</label><input type="text" id="n3" autocomplete="off"></div>
+    </div>
+    <div class="roles-out" id="rolesOut" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-label="Situation card" aria-live="polite">
+    <div class="cardview" id="cardView"><div class="empty">Choose Pairs or Trios and press “Draw a card”.</div></div>
+  </section>
+
+  <section class="panel clock" aria-label="Timer">
+    <div class="phase" id="phase">Preparation: 1 minute · Conversation: 4 minutes</div>
+    <div class="time" id="time">1:00</div>
+    <div class="row" style="justify-content:center;margin-top:8px">
+      <button type="button" class="btn" id="start">Start</button>
+      <button type="button" class="btn ghost" id="pause">Pause</button>
+      <button type="button" class="btn ghost" id="reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="panel no-print">
+    <details>
+      <summary>All the cards</summary>
+      <div class="list" id="all"></div>
+    </details>
+    <details>
+      <summary>Interaction checklist: what cannot be missing</summary>
+      <ul class="checklist">
+        <li>☐ I start the conversation with a greeting or an opening question.</li>
+        <li>☐ I ask at least three different questions.</li>
+        <li>☐ I answer with details, not only “yes” or “no”.</li>
+        <li>☐ I ask at least one follow-up question (Why? What about you?).</li>
+        <li>☐ I listen and react (Really? That sounds great!).</li>
+        <li>☐ I take turns and I ask for help or repetition when I need it.</li>
+        <li>☐ I use at least two different tenses or structures from the course.</li>
+        <li>☐ I close the conversation politely.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script>
+(function(){
+'use strict';
+var CARDS=[
+{id:'P1',t:'pair',title:'Plan a weekend trip',sit:'You and your friend have a free weekend and you want to travel together.',roles:['A prefers the mountains and a cheap trip.','B prefers the beach and wants more comfort.'],task:'Talk about two possible places. Compare transport (bus, train, plane), accommodation (hostel, hotel, host family) and activities. Decide together where to go.',must:['comparisons (cheaper than, more comfortable than, the best)','preferences (I prefer… to…)','a plan (we are going to… / we will…)'],q:['Where do you want to go?','How can we get there?','Which is better, the bus or the train?','Where are we going to stay?'],ext:'What did you do on your last trip? What will you take?'},
+{id:'P2',t:'pair',title:'At the tourist office',sit:'A tourist arrives at the bus station and needs help.',roles:['A is the tourist.','B works at the tourist office.'],task:'A asks how to get to the hostel, the museum and a cheap restaurant, and asks about prices and opening times. B gives directions and information. A thanks B and repeats the directions to check.',must:['directions (along, across, through, next to, opposite, between)','the present simple for times (the museum opens at nine)','polite requests (Can you tell me…? Excuse me…)'],q:['How do I get to…?','Is it far?','What time does… open?','How much is…?'],ext:'What were you doing when you got lost? Which place do you recommend?'},
+{id:'P3',t:'pair',title:'Giving advice',sit:'It is the first week at a new university in another city.',roles:['A is a nervous exchange student.','B is a student who knows the university well.'],task:'A explains three worries (making friends, understanding classes, finding places). B gives advice and explains the rules, and shares a personal experience.',must:['advice and rules (should, shouldn’t, must, mustn’t, can, don’t have to)','one past experience (used to, could / couldn’t, or the past simple)'],q:['What should I do on the first day?','Can I use the library at night?','How did you meet people?'],ext:'What was difficult for you at the beginning? What do you recommend now?'},
+{id:'P4',t:'pair',title:'A memorable experience',sit:'You meet a classmate after the holidays and you want to share your best experience of the year.',roles:['A and B take turns telling and asking.'],task:'Each student tells a short story about a memorable trip, event or day at university. The other asks for details (where, when, with whom, what happened) and reacts. At the end, compare the two experiences.',must:['the past simple','the past continuous at least once (I was walking when…)','reactions (Really? That sounds great!)','one comparison between both experiences'],q:['Where did you go?','Who did you go with?','What were you doing when…?','What did you like the most?'],ext:'What are you going to do next holiday?'},
+{id:'P5',t:'pair',title:'Choose a city for an exchange year',sit:'You and your friend can study abroad for one year and you must choose between two cities.',roles:['A prefers a big, modern city.','B prefers a small, quiet town near the mountains.'],task:'Describe the two places (what there is, where things are), compare them and give your opinion. Reach a decision or explain why you disagree.',must:['there is / there are with prepositions of place','comparatives and superlatives','opinions (I think…, In my opinion…, I agree / I don’t agree because…)'],q:['What is the city like?','Is it expensive?','What can we do in our free time there?'],ext:'What is the biggest advantage of studying abroad?'},
+{id:'P6',t:'pair',title:'Plans for next year',sit:'It is the end of the course and you talk about your future.',roles:['A interviews B first. Then they swap.'],task:'Ask about the present routine (what do you usually do?), the past year (what did you study?) and the plans for next year (what will you study? where are you going to work?). Give one piece of advice to your partner.',must:['the present simple','the past simple','will or going to','one modal for advice'],q:['What time do you usually study?','What was your best class?','Are you going to do an internship?'],ext:'What technology do you use to study? How can it help you next year?'},
+{id:'T1',t:'trio',title:'Plan a group project',sit:'Three classmates must prepare a presentation for next week.',roles:['A organises the work.','B proposes the schedule.','C chooses the technology (online platform, video call, social media, shared documents).'],task:'Decide who does what, the days and times of the meetings and the tools you will use. Agree on three rules for the group.',must:['the present simple for schedules (the meeting starts at four)','will or going to for tasks (I will prepare the slides)','modals for rules (we must, we can, we shouldn’t)','technology vocabulary'],q:['When can we meet?','Who is going to…?','Which platform is better for us?'],ext:'What went wrong in your last group project? What did you learn?'},
+{id:'T2',t:'trio',title:'Welcome to the host family',sit:'An exchange student arrives at a host family’s house. The exchange office coordinator is also there.',roles:['A is the exchange student.','B is a member of the host family.','C is the coordinator.'],task:'Introduce yourselves. B explains the daily routine and the rules of the house. A asks questions and talks about his or her own routine and past experience. C checks that everything is clear and gives advice.',must:['the present simple for routines','rules (you must, you mustn’t, you can, you don’t have to)','one past experience of A','one piece of advice from C'],q:['What time do you usually have dinner?','Can I use the kitchen?','What did you do in your own city?'],ext:'What is different in your country? Compare two habits.'},
+{id:'T3',t:'trio',title:'A mini radio interview',sit:'The university radio has a programme about studying abroad.',roles:['A is the host.','B and C are two guests with different experiences.'],task:'A asks about the guests’ experience, a typical day, a funny or difficult moment and their plans. B and C answer, compare their experiences and give advice to future students. A closes the programme.',must:['the present simple','the past simple or the past continuous','one plan (will or going to)','a comparison between B and C','one opinion with a reason'],q:['What was your best moment?','What were you doing when…?','What advice do you have for new students?'],ext:'Is it better to live with a host family or in a student flat? Why?'},
+{id:'T4',t:'trio',title:'Lost luggage',sit:'A traveller loses a bag at the bus station.',roles:['A is the traveller.','B works at the lost property office.','C is another passenger who saw something.'],task:'A describes the bag (colour, size, what is inside) and where he or she was. C says what he or she saw and what people were doing. B gives instructions on how to find the bag and what to do next. Agree on a solution.',must:['the past simple and the past continuous (I was waiting on platform four when…)','directions and places (next to, opposite, between, along, through)','advice (you should…, you must…)'],q:['What does it look like?','Where did you leave it?','What were you doing?','Where is the office?'],ext:'How do you usually travel? What should travellers always check?'}
+];
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var type='pair', seen={pair:[],trio:[]}, current=null;
+function setType(t){ type=t; $('#tPair').setAttribute('aria-pressed',t==='pair'); $('#tTrio').setAttribute('aria-pressed',t==='trio'); $('#rolesOut').innerHTML=''; }
+function show(c){
+  current=c;
+  var h='<span class="tag">'+(c.t==='pair'?'Pair card':'Trio card')+' '+c.id+'</span><h2>'+esc(c.title)+'</h2>'+
+   '<h3>Situation</h3><p>'+esc(c.sit)+'</p>'+
+   '<h3>Roles</h3><ul>'+c.roles.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+
+   '<h3>Task</h3><p>'+esc(c.task)+'</p>'+
+   '<h3>It must include</h3><ul class="chips">'+c.must.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+
+   '<h3>Useful questions</h3><ul>'+c.q.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'+
+   '<details class="no-print"><summary>Teacher: extension question</summary><p>'+esc(c.ext)+'</p></details>';
+  $('#cardView').innerHTML=h;
+}
+function draw(){
+  var pool=CARDS.filter(function(c){return c.t===type;});
+  var left=pool.filter(function(c){return seen[type].indexOf(c.id)<0;});
+  if(!left.length){ seen[type]=[]; left=pool; }
+  var c=left[Math.floor(Math.random()*left.length)]; seen[type].push(c.id); show(c); resetTimer();
+}
+function drawRoles(){
+  var n=type==='pair'?2:3, names=[];
+  for(var i=1;i<=n;i++){ names.push((($('#n'+i).value)||'').trim()||('Student '+i)); }
+  for(var k=names.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)), t=names[k]; names[k]=names[j]; names[j]=t; }
+  $('#rolesOut').innerHTML=names.map(function(nm,i){ return '<span>'+'ABC'.charAt(i)+': '+esc(nm)+'</span>'; }).join('');
+}
+$('#all').innerHTML=CARDS.map(function(c){ return '<button type="button" class="btn ghost small" data-id="'+c.id+'">'+c.id+': '+esc(c.title)+'</button>'; }).join('');
+$('#all').addEventListener('click',function(e){ var b=e.target.closest('[data-id]'); if(!b) return; var c=CARDS.filter(function(x){return x.id===b.getAttribute('data-id');})[0]; setType(c.t); show(c); window.scrollTo({top:0,behavior:'smooth'}); });
+$('#tPair').addEventListener('click',function(){ setType('pair'); });
+$('#tTrio').addEventListener('click',function(){ setType('trio'); });
+$('#draw').addEventListener('click',draw);
+$('#roles').addEventListener('click',drawRoles);
+/* timer: 1 minute preparation, then 4 minutes conversation */
+var PHASES=[['Preparation: think and write up to 8 key words',60],['Conversation: talk with your partner!',240]];
+var tm={i:0,left:60,run:false,id:null,done:false};
+function fmt(s){ return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60); }
+function drawTimer(){
+  $('#time').textContent=tm.done?'0:00':fmt(tm.left);
+  $('#time').classList.toggle('low',tm.run&&tm.left<=10);
+  $('#phase').textContent=tm.done?'Time is up. Thank you!':PHASES[tm.i][0];
+}
+function tick(){
+  tm.left--;
+  if(tm.left<=0){
+    if(tm.i<PHASES.length-1){ tm.i++; tm.left=PHASES[tm.i][1]; }
+    else { clearInterval(tm.id); tm.run=false; tm.done=true; }
+  }
+  drawTimer();
+}
+function resetTimer(){ clearInterval(tm.id); tm={i:0,left:PHASES[0][1],run:false,id:null,done:false}; drawTimer(); }
+$('#start').addEventListener('click',function(){ if(tm.run||tm.done) return; tm.run=true; tm.id=setInterval(tick,1000); });
+$('#pause').addEventListener('click',function(){ clearInterval(tm.id); tm.run=false; drawTimer(); });
+$('#reset').addEventListener('click',resetTimer);
+resetTimer();
+})();
+</script>
+</body>
+</html>
